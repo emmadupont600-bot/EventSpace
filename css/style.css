@@ -369,14 +369,22 @@ tr:hover td { background:#fafafa; }
   .cta-card{grid-template-columns:1fr;padding:40px 28px;}
   .footer-inner{grid-template-columns:1fr 1fr;}
   .search-page{grid-template-columns:1fr;}
-  .filters{position:fixed;left:-100%;top:0;height:100vh;z-index:200;transition:left .3s ease;width:300px;}
+  .filters{position:fixed;left:-100%;top:0;height:100vh;z-index:200;transition:left .3s ease;width:300px;background:#fff;}
   .filters.open{left:0;box-shadow:var(--shadow-lg);}
   .filters-close{display:flex;}
+  .filters-toggle{display:inline-flex;}
   .dashboard{grid-template-columns:1fr;}
-  .dash-sidebar{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:.8rem;}
-  .dash-nav{flex-direction:row;gap:.3rem;}
-  .dash-link{white-space:nowrap;}
+  .dash-sidebar{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:.6rem;align-items:center;}
+  .dash-avatar{width:36px;height:36px;font-size:.92rem;margin:0 .4rem 0 0;}
+  .dash-nav{flex-direction:row;gap:.3rem;flex-wrap:nowrap;}
+  .dash-link{white-space:nowrap;font-size:.82rem;padding:.42rem .7rem;}
   .dash-content{padding:1.2rem 1rem;}
+  .reservation-item{grid-template-columns:1fr;gap:10px;}
+  .res-thumb{width:100%;height:160px;}
+  .res-actions{flex-direction:row;align-items:flex-start;}
+  .conv-layout{grid-template-columns:1fr;}
+  .conv-list{max-height:240px;border-right:none;border-bottom:1px solid var(--border);}
+  .conv-thread{min-height:auto;}
 }
 @media(max-width:600px){
   .hero-section{padding:80px 1.2rem 60px;}
@@ -385,8 +393,12 @@ tr:hover td { background:#fafafa; }
   .newsletter-form{flex-direction:column;}
   .footer-inner{grid-template-columns:1fr;}
   .form-row{grid-template-columns:1fr;}
+  .kpi strong{font-size:1.5rem;}
+  .calendar{padding:8px;gap:4px;}
+  .cal-day{font-size:.78rem;}
 }
 @media(max-width:480px){
   .cta-card{padding:32px 20px;}
   .pricing-card{padding:28px 20px 24px;}
+  .modal{padding:24px 18px;}
 }

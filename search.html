@@ -4,37 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EventSpace – Rechercher un lieu</title>
+  <meta name="description" content="Trouvez le lieu événementiel parfait : filtrez par ville, capacité, budget et type d'espace." />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet" />
-  <style>
-    .venue-fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.9); border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1rem; cursor: pointer; color: #ccc; transition: color .2s; }
-    .venue-fav-btn.active, .venue-fav-btn:hover { color: #e11d48; }
-    .empty-state { text-align: center; padding: 60px 20px; color: #888; }
-    .empty-state h3 { margin-bottom: 8px; }
-  </style>
 </head>
 <body>
   <nav id="navbar">
     <div class="nav-inner">
-      <a class="logo" href="index.html">Event<span>Space</span></a>
+      <a class="logo" href="index.html">
+        <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="23" height="23" rx="7" stroke="var(--primary)" stroke-width="1.6" fill="none"/>
+          <path d="M7 19 L13 7 L19 19" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="9.5" y1="15" x2="16.5" y2="15" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Event<span>Space</span>
+      </a>
       <div class="nav-links" id="navLinks">
         <a href="index.html">Accueil</a>
         <a href="search.html" class="active">Chercher un lieu</a>
+        <a href="index.html#hiw">Comment ça marche</a>
+        <a href="index.html#pricing">Tarifs</a>
       </div>
       <div class="nav-actions">
         <a href="login.html" class="btn btn-ghost" id="navLoginBtn">Connexion</a>
         <a href="register.html" class="btn btn-primary" id="navRegisterBtn">S'inscrire</a>
-        <button class="burger" id="burger" aria-label="menu">&#9776;</button>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
   <div class="search-page">
     <aside class="filters" id="filtersPanel">
-      <h3>Filtres</h3>
-      <button class="filters-close" id="filtersClose">✕</button>
+      <div class="filters-head">
+        <h3>Filtres</h3>
+        <button class="filters-close" id="filtersClose" aria-label="Fermer les filtres">✕</button>
+      </div>
       <label>Ville / Code postal
-        <input type="text" id="fCity" placeholder="Paris, Lyon, Beauvais…" />
+        <input type="text" id="fCity" placeholder="Paris, Lyon, Bordeaux…" autocomplete="off" />
       </label>
       <label>Type d'espace
         <select id="fType">
@@ -42,45 +50,46 @@
           <option value="salle">Salle de réception</option>
           <option value="rooftop">Rooftop</option>
           <option value="loft">Loft / Studio</option>
+          <option value="studio">Studio / Galerie</option>
           <option value="jardin">Jardin / Extérieur</option>
           <option value="chateau">Château / Manoir</option>
+          <option value="plage">Plage / Mer</option>
+          <option value="cave">Cave / Chai</option>
         </select>
       </label>
       <label>Capacité minimale
-        <input type="number" id="fCap" placeholder="Ex: 20" min="1" />
+        <input type="number" id="fCap" placeholder="Ex : 20 personnes" min="1" />
       </label>
-      <label>Budget max. (€/h)
-        <input type="range" id="fBudget" min="10" max="1000" value="1000" step="10" />
-        <span id="fBudgetVal">1000 €/h</span>
+      <label>Budget max. <span style="color:var(--mid);font-weight:400">(<span id="fBudgetVal">1000 €/h</span>)</span>
+        <input type="range" id="fBudget" min="50" max="1000" value="1000" step="10" />
       </label>
       <label>Note minimale
         <select id="fRating">
           <option value="0">Toutes les notes</option>
-          <option value="4">4+ ⭐</option>
-          <option value="4.5">4.5+ ⭐</option>
+          <option value="4">⭐ 4+ étoiles</option>
+          <option value="4.5">⭐ 4.5+ étoiles</option>
         </select>
       </label>
-      <button class="btn btn-primary" onclick="applyFilters()">Appliquer les filtres</button>
-      <button class="btn btn-ghost" style="margin-top:8px" onclick="resetFilters()">Réinitialiser</button>
+      <button class="btn btn-primary full" onclick="applyFilters()">Appliquer les filtres</button>
+      <button class="btn btn-ghost full" onclick="resetFilters()">Réinitialiser</button>
     </aside>
 
     <main class="results">
       <div class="results-header">
-        <h2>Lieux disponibles <span id="resultCount"></span></h2>
-        <button class="btn btn-ghost" id="filtersToggle">⚙ Filtres</button>
+        <h2>Lieux disponibles <span id="resultCount" class="result-count"></span></h2>
+        <button class="btn btn-ghost btn-sm filters-toggle" id="filtersToggle">⚙ Filtres</button>
         <select id="sortBy" onchange="applyFilters()">
           <option value="rating">Mieux notés</option>
           <option value="price_asc">Prix croissant</option>
           <option value="price_desc">Prix décroissant</option>
+          <option value="capacity">Plus grande capacité</option>
         </select>
       </div>
       <div class="venues-grid" id="searchResults"></div>
     </main>
   </div>
 
-  <footer style="text-align:center;padding:20px;font-size:.8rem;color:#aaa;border-top:1px solid #e2e8f0;margin-top:40px">
-    © 2026 EventSpace
-  </footer>
+  <footer class="footer-mini">© 2026 EventSpace SAS — <a href="index.html">Accueil</a> · <a href="#">CGU</a> · <a href="#">Confidentialité</a></footer>
 
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>

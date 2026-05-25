@@ -5,20 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EventSpace – Mon espace</title>
   <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <nav id="navbar">
     <div class="nav-inner">
-      <a class="logo" href="index.html">Event<span>Space</span></a>
-      <div class="nav-links">
+      <a class="logo" href="index.html">
+        <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="23" height="23" rx="7" stroke="var(--primary)" stroke-width="1.6" fill="none"/>
+          <path d="M7 19 L13 7 L19 19" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="9.5" y1="15" x2="16.5" y2="15" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Event<span>Space</span>
+      </a>
+      <div class="nav-links" id="navLinks">
         <a href="search.html">Chercher un lieu</a>
         <a href="dashboard-particulier.html" class="active">Mon espace</a>
       </div>
       <div class="nav-actions">
         <span class="nav-user" id="navUserName"></span>
         <button class="btn btn-ghost" onclick="logout()">Déconnexion</button>
-        <button class="burger" id="burger">&#9776;</button>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
@@ -32,69 +41,72 @@
         <a href="#messages" class="dash-link" data-section="messages">💬 Messages</a>
         <a href="#profil" class="dash-link" data-section="profil">👤 Mon profil</a>
         <a href="#securite" class="dash-link" data-section="securite">🔒 Sécurité</a>
-        <a href="#rgpd" class="dash-link" data-section="rgpd">📋 Mes données (RGPD)</a>
+        <a href="#rgpd" class="dash-link" data-section="rgpd">📋 RGPD</a>
       </nav>
     </aside>
 
     <main class="dash-content">
       <!-- RESERVATIONS -->
       <section id="reservations" class="dash-section active">
-        <h2>Mes réservations</h2>
-        <div id="reservationsList"></div>
-        <a href="search.html" class="btn btn-primary">+ Nouvelle réservation</a>
+        <div class="section-header">
+          <h2>Mes réservations</h2>
+          <a href="search.html" class="btn btn-primary btn-sm">+ Nouvelle réservation</a>
+        </div>
+        <div id="reservationsList" class="res-list"></div>
       </section>
 
       <!-- FAVORIS -->
       <section id="favoris" class="dash-section">
-        <h2>Mes lieux favoris</h2>
+        <div class="section-header"><h2>Mes lieux favoris</h2></div>
         <div class="venues-grid" id="favorisList"></div>
       </section>
 
       <!-- MESSAGES -->
       <section id="messages" class="dash-section">
-        <h2>Messages</h2>
-        <div class="messages-list" id="messagesList"></div>
+        <div class="section-header"><h2>Messagerie</h2></div>
+        <div id="messagesList"></div>
       </section>
 
       <!-- PROFIL -->
       <section id="profil" class="dash-section">
-        <h2>Mon profil</h2>
-        <form onsubmit="saveProfile(event)">
+        <div class="section-header"><h2>Mon profil</h2></div>
+        <form onsubmit="saveProfile(event)" class="dash-form" autocomplete="on">
           <div class="form-row">
-            <label>Prénom <input type="text" id="profileFirst" /></label>
-            <label>Nom <input type="text" id="profileLast" /></label>
+            <label>Prénom <input type="text" id="profileFirst" required autocomplete="given-name" /></label>
+            <label>Nom <input type="text" id="profileLast" required autocomplete="family-name" /></label>
           </div>
-          <label>Email <input type="email" id="profileEmail" /></label>
-          <label>Téléphone <input type="tel" id="profilePhone" /></label>
-          <button type="submit" class="btn btn-primary">Enregistrer</button>
+          <label>Email <input type="email" id="profileEmail" required autocomplete="email" /></label>
+          <label>Téléphone <input type="tel" id="profilePhone" autocomplete="tel" /></label>
+          <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
         </form>
       </section>
 
       <!-- SECURITE -->
       <section id="securite" class="dash-section">
-        <h2>Sécurité</h2>
-        <form onsubmit="changePassword(event)">
-          <label>Mot de passe actuel <input type="password" id="curPass" /></label>
-          <label>Nouveau mot de passe <input type="password" id="newPass" minlength="8" /></label>
-          <label>Confirmer <input type="password" id="confirmPass" /></label>
+        <div class="section-header"><h2>Sécurité</h2></div>
+        <form onsubmit="changePassword(event)" class="dash-form">
+          <label>Mot de passe actuel <input type="password" id="curPass" required autocomplete="current-password" /></label>
+          <label>Nouveau mot de passe <input type="password" id="newPass" minlength="8" required autocomplete="new-password" /></label>
+          <label>Confirmer le nouveau <input type="password" id="confirmPass" required autocomplete="new-password" /></label>
           <button type="submit" class="btn btn-primary">Mettre à jour</button>
-          <p id="passMsg" class="form-success"></p>
+          <p id="passMsg" class="form-success" role="status"></p>
         </form>
-        <hr/>
-        <h3>Double authentification</h3>
-        <p>Renforcez la sécurité de votre compte avec la 2FA (fonctionnalité disponible prochainement).</p>
+        <hr style="margin:28px 0;border:none;border-top:1px solid var(--border)" />
+        <h3>Double authentification (2FA)</h3>
+        <p style="color:var(--mid);font-size:.92rem">Renforcez la sécurité de votre compte. Cette fonctionnalité est en cours de déploiement.</p>
+        <button class="btn btn-outline" disabled style="margin-top:12px;opacity:.6;cursor:not-allowed">Configurer la 2FA · Bientôt</button>
       </section>
 
       <!-- RGPD -->
       <section id="rgpd" class="dash-section">
-        <h2>Mes données personnelles (RGPD)</h2>
+        <div class="section-header"><h2>Mes données personnelles (RGPD)</h2></div>
         <p>Conformément au <strong>Règlement Général sur la Protection des Données (RGPD – UE 2016/679)</strong>, vous disposez des droits suivants :</p>
         <ul class="rgpd-list">
-          <li>✅ <strong>Droit d'accès</strong> – Téléchargez l'intégralité de vos données</li>
-          <li>✏️ <strong>Droit de rectification</strong> – Modifiez vos informations dans l'onglet Profil</li>
-          <li>🗑️ <strong>Droit à l'effacement</strong> – Demandez la suppression de votre compte</li>
-          <li>📤 <strong>Droit à la portabilité</strong> – Exportez vos données en JSON/CSV</li>
-          <li>🚫 <strong>Droit d'opposition</strong> – Opposez-vous au traitement à des fins marketing</li>
+          <li><strong>Droit d'accès</strong> – Téléchargez l'intégralité de vos données.</li>
+          <li><strong>Droit de rectification</strong> – Modifiez vos informations dans l'onglet Profil.</li>
+          <li><strong>Droit à l'effacement</strong> – Demandez la suppression de votre compte.</li>
+          <li><strong>Droit à la portabilité</strong> – Exportez vos données en JSON.</li>
+          <li><strong>Droit d'opposition</strong> – Opposez-vous au traitement à des fins marketing.</li>
         </ul>
         <div class="rgpd-actions">
           <button class="btn btn-outline" onclick="exportData()">📥 Exporter mes données (JSON)</button>
@@ -106,6 +118,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/dashboard-particulier.js"></script>
 </body>
 </html>
