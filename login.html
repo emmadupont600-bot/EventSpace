@@ -4,32 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EventSpace – Connexion</title>
+  <meta name="description" content="Connectez-vous à EventSpace pour accéder à votre espace personnel." />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet" />
 </head>
 <body class="auth-page">
   <div class="auth-container">
     <a class="logo" href="index.html">Event<span>Space</span></a>
     <h2>Connexion</h2>
+    <p class="auth-sub">Heureux de vous revoir.</p>
 
     <div class="tab-switch">
-      <button class="tab active" data-tab="particulier" onclick="switchTab('particulier')">Particulier</button>
-      <button class="tab" data-tab="annonceur" onclick="switchTab('annonceur')">Annonceur</button>
+      <button type="button" class="tab active" data-tab="particulier" onclick="switchTab('particulier')">Particulier</button>
+      <button type="button" class="tab" data-tab="annonceur" onclick="switchTab('annonceur')">Annonceur</button>
     </div>
 
     <div class="demo-info" id="demoInfo">
-      <strong>Comptes de démonstration :</strong><br/>
-      <span id="demoHint">👤 Particulier — Email : <code>user@demo.fr</code> | Mot de passe : <code>demo1234</code></span>
+      <strong>🎬 Comptes de démonstration</strong><br/>
+      <span id="demoHint">👤 Particulier — Email : <code>user@demo.fr</code> · Mot de passe : <code>demo1234</code></span>
     </div>
 
-    <form id="loginForm" onsubmit="handleLogin(event)">
+    <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
       <label>Email
         <input type="email" id="loginEmail" required placeholder="vous@exemple.fr" autocomplete="email" />
       </label>
       <label>Mot de passe
         <div class="pass-wrap">
           <input type="password" id="loginPass" required placeholder="••••••••" autocomplete="current-password" />
-          <button type="button" class="eye-btn" onclick="togglePass('loginPass')">👁</button>
+          <button type="button" class="eye-btn" onclick="togglePass('loginPass')" aria-label="Afficher le mot de passe">👁</button>
         </div>
       </label>
       <div class="form-row">
@@ -37,7 +41,7 @@
         <a href="#" class="link-small">Mot de passe oublié ?</a>
       </div>
       <button type="submit" class="btn btn-primary full">Se connecter</button>
-      <p id="loginError" class="form-error"></p>
+      <p id="loginError" class="form-error" role="alert"></p>
     </form>
     <p class="auth-switch">Pas encore de compte ? <a href="register.html">S'inscrire gratuitement</a></p>
 
